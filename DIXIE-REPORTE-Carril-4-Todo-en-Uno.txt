@@ -1,0 +1,617 @@
+🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋
+
+        DIXIE · CARRIL 4 · MASTER RESTORE REPORT
+        🐋 The whale means: everything is here. One paste
+        puts Dixie back on track. 🐋
+
+🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋🐋
+
+WHAT THIS DOCUMENT IS
+This single document contains the COMPLETE Carril 4 kit: Dixie's
+carril-4 skill and every script and instruction she runs on, each
+file in its own marked block, byte for byte. It exists so Jaime can
+restore Dixie with ONE copy-and-paste instead of uploading a ZIP.
+
+RESTORE INSTRUCTIONS FOR DIXIE - LOAD ONLY
+1. This is a LOAD, not a job. Do NOT create any video. Do NOT open
+   VideoExpress. Loading this code never creates anything.
+2. Recreate each file below EXACTLY as written, with the name and
+   target shown in its block header. The text between a BEGIN FILE
+   line and its END FILE line is the file, byte for byte: do not
+   summarize it, do not improve it, do not reformat it.
+3. The skill file (block 2) is saved as SKILL.md inside
+   .dsh\skills\carril-4\ - every other file goes in the kit
+   folder inside that same skill folder, as today.
+4. When all 10 files are written, reply to Jaime with ONE list:
+   each file name and its size in bytes, and the line
+   "Carril 4 restored - nothing created."
+5. If any block looks cut off or damaged, STOP and tell Jaime
+   which file is incomplete. Never invent a missing piece.
+
+FILES IN THIS REPORT: 10
+
+===== BEGIN FILE: 00-PRIMERO-Cargar-Sin-Crear.txt | SAVE AS: 00-PRIMERO-Cargar-Sin-Crear.txt | TARGET: kit folder (read first) =====
+CARRIL 4 KIT — LOAD ONLY. DO NOT CREATE ANYTHING.
+
+This kit is the complete, proven method for creating VideoExpress videos from a Tablero de Grids package. If you are the agent receiving it:
+
+1. LOAD the whole kit into your working folder: ui.mjs, upload-picker.mjs, psn.mjs, build_prompts_v2_con_etiqueta.py (the original build_psn_prompts.py is kept only as history — never use it). Read the instructions file (instrucciones-dixie-leer-y-crear-en-ve.txt) and the KIT note.
+2. DO NOT CREATE ANY VIDEO. Receiving this kit is not an order. You create only when Jaime hands you a package (PDF + one ZIP of 4 pieces) AND says go. Never start a batch on your own, never continue to another batch on your own, and never re-create a piece without his order naming its number.
+3. CONFIRM IN CODE, not in prose: reply with the list of the files you received, one line per file with what it does, and the fixed routine as a numbered list of exact steps and commands. That confirmation is the proof that the method loaded whole.
+4. From then on, work exactly by the instructions file: one grid per ZIP, stay inside the frame, no checking, tag first, numbering continuous across batches, report one line per piece.
+
+The method in one breath: unzip → read the PDF → build the prompt files with the v2 builder (each starts with its "C## — " tag) → upload the 4 pieces in one chooser → for each piece, in C order: pick the photo, panel in order (Advanced ON; type Photorealistic (Cinematic), touching Creative only if the type is wrong; both enhancers OFF; duration by keyboard) → paste tag + Movimiento paragraph → Create once → next piece. Never leave the frame during a grid. Never check results. Report one line per piece.
+===== END FILE: 00-PRIMERO-Cargar-Sin-Crear.txt =====
+
+===== BEGIN FILE: DIXIE-Skill-Carril-4-tal-cual.md | SAVE AS: SKILL.md | TARGET: .dsh\skills\carril-4\ =====
+---
+name: carril-4
+description: Método Carril 4 para crear en VideoExpress las piezas de un paquete «Proyecto» (PDF de tarjetas + ZIP de piezas cortadas). Rutina fija: descomprimir → leer el PDF → construir los prompts con la ETIQUETA delante con el builder v2 → subir las 4 piezas en un solo selector de archivos → por pieza, en orden C: foto, panel en orden (Advanced ON; Photorealistic (Cinematic), Creative solo si el tipo está mal; los dos enhancers OFF; duración por teclado), pegar etiqueta + párrafo Movimiento palabra por palabra → Create una sola vez. Dentro del marco todo el grid, sin comprobar resultados (la confirmación es solo la barra de mensaje). Numeración que nunca reinicia; recreaciones solo por orden de Jaime.
+whenToUse: Jaime entrega un ZIP de piezas cortadas + el PDF del paquete (o dice «carril 4», «crea las piezas», «sube y crea C01…») Y dice GO. Sin paquete y sin GO no se crea nada.
+---
+
+# carril-4 · el método de creación de piezas en VideoExpress
+
+**Regla LOAD ONLY:** este método **por sí solo nunca inicia una creación**. Solo se crea cuando **Jaime entrega un paquete (PDF + ZIP) Y dice «go»** (o «créamelos», «dale»). Cargar la skill, leer el PDF o tener el ZIP no es orden de crear. Si falta el paquete o falta el go, se para y se pregunta.
+
+## 1 · El kit (herramientas)
+
+Viven en `C:\Users\jaime\OneDrive\Documents\deepseek-harness\default-workspace\videoexpress\automation\` (copia de seguridad en `kit\` de esta skill). Se ejecutan con `node …` desde esa carpeta; Chrome abierto en `https://app.videoexpress.ai/` con CDP en el puerto **9333** (`abrir-chrome.cmd`).
+
+| Archivo | Qué hace |
+|---|---|
+| `ui.mjs` | Se conecta a la pestaña de VideoExpress ya abierta por CDP (`attach`), saca la captura (`shot`), lee el texto de la página (`text`) y sale sin cerrar el navegador (`done`). Es el módulo que importan los otros tres. |
+| `upload-picker.mjs` | Sube **todas las piezas a la vez** desde dentro del selector «Use from Library» (Select Image): clic en «Upload file» → un solo file chooser con los 4 archivos → espera a que las 4 miniaturas estén preparadas → «Upload files» → espera. No cierra el marco Create Video. |
+| `psn.mjs` | Crea **una pieza**: abre el marco «Create Video From Prompt» si no está, «Use from Library» → elige la foto por su título exacto → «Choose», fija el panel en orden, pega el archivo de prompt (etiqueta + párrafo), captura, y pulsa **Create Video una sola vez**; confirma por la barra de mensaje. Uso: `node psn.mjs "<título-de-la-foto>" <duración> "prompts\PSN-Cxx-tag.txt" --create`. |
+| `build_prompts_v2_con_etiqueta.py` | **El único builder.** Lee el texto del PDF (lo sanea), saca por pieza el **Movimiento** y la **Duración**, y escribe `prompts\PSN-Cxx-tag.txt` con la **etiqueta delante**: `Cxx — ` + párrafo. También guarda `piezas.json`. Verificado: reproduce idénticos los `-tag.txt` del run. |
+
+**Nunca** se usa el builder original (`build_psn_prompts.py`): sus archivos salen sin etiqueta.
+
+## 2 · Lectura del paquete
+
+- Del **PDF**, en orden: Historia → Final de la historia → Actores → **Piezas en orden de historia** (la lista de trabajo: C01, C02, C03…).
+- Cada tarjeta trae **Ángulo · Descripción · Emoción · Diálogo · Movimiento · Duración · Marcas** (FIRST / LAST / CIERRE).
+- **Movimiento** es el prompt de VideoExpress ya terminado: se copia **palabra por palabra**; no se reescribe, acorta, traduce ni mejora (voz, diálogo y el final «no music» son candados).
+- **La única cosa que se añade** es la etiqueta de la pieza delante: `C01 — `.
+- **Foto ↔ tarjeta por el nombre:** `C03-P1-Abajo-izquierda.jpg` = tarjeta «C03 · Parte 1 · Abajo izquierda». C = orden de historia, P = parte, esquina = posición en el grid. Si un archivo no tiene tarjeta (o una tarjeta no tiene archivo): **parar y reportar**; nunca adivinar.
+- Las **marcas** salen de la tarjeta, nunca de la foto. **FIRST** y **LAST** siguientes = **un solo video**: se usa la foto del FIRST y su Movimiento; el LAST es solo el cuadro de llegada (no se crea video aparte).
+- El **ZIP solo trae piezas cortadas**; los grids viven en el PDF y nunca se suben.
+
+## 3 · La rutina fija, en orden
+
+1. **Descomprimir** el ZIP de piezas en `videoexpress\estudio\<proyecto>\piezas\` (con `Expand-Archive -Force`).
+2. **Leer el PDF**: extraer el texto con `.tmp\extract_pdf.py` a `.tmp\psn.txt` (o el texto equivalente).
+3. **Construir los prompts** con el builder v2: `python build_prompts_v2_con_etiqueta.py` → escribe `prompts\PSN-C0x-tag.txt` (etiqueta delante) y las duraciones.
+4. **Subir las 4 piezas en un solo chooser**, dentro del marco: abrir «Create with AI» → «Create Video From Prompt» → «Use from Library» → el selector (Select Image) → `node upload-picker.mjs "<ruta1>,<ruta2>,<ruta3>,<ruta4>"`. Si el modal «Upload Media» se queda abierto tras confirmar, cerrarlo con **Close**.
+5. **Por pieza, en orden C**, sin salir del marco:
+   - **Foto**: `Use from Library` → el título exacto de la pieza → **Choose**.
+   - **Panel en orden**:
+     1. **Advanced Mode ON**.
+     2. **Image Type: Photorealistic (Cinematic)**. Con Creative Mode ON el desplegable se bloquea en «Human»: **solo si el tipo está mal**, Creative **OFF** → elegir **Photorealistic (Cinematic)** → Creative **ON** → verificar que aguantó. El tipo se mantiene entre piezas: mirar primero; no tocar Creative si ya es Photorealistic.
+     3. **Automatically enhance my image prompt: OFF** (se re-marca solo al salir y volver al marco; dentro del marco se queda OFF).
+     4. **Automatically enhance my video prompt: OFF**.
+     5. **Duración por teclado** al número de la tarjeta (8, 5 o 4): el número bajo el slider no responde a clics; se fija con las flechas del teclado y se confirma que el control muestra ese número.
+   - **Pegar**: `Cxx — ` + el párrafo **Movimiento** del archivo `-tag.txt`, **palabra por palabra**. Nada más: ni etiquetas, ni campo de diálogo, ni descripción, ni ángulo.
+   - **Create Video UNA vez**. Confirmación = la **barra de mensaje** del marco: «Your video will appear in your Media Library under the My Media tab when it's ready.»
+6. **Seguir dentro del marco todo el grid** (las 4 piezas). **No comprobar nunca** resultados: sin ir a My AI Videos, sin polling, sin ver cómo salió el video — **comprobar es trabajo de Jaime**. La única confirmación es la barra de mensaje.
+
+## 4 · Reglas duras
+
+- **Dentro del marco** todo el grid; no navegar fuera de la pestaña de VideoExpress. Los dos enhancers se re-marcan si se sale y se vuelve: si VideoExpress expulsa del marco a mitad de grid, re-verificar los dos antes de la siguiente pieza.
+- **Sin dry runs**: nunca dos pasadas por pieza. Se verifica dentro de la única pasada: foto + tipo + enhancers + duración + captura, y **Create una vez**.
+- **Reutilizar los scripts**; jamás reescribir uno a mitad de run, ni escribir otro si ya hace el trabajo. Si un script falla **dos veces** en el mismo paso: **parar y reportar** el paso y el error, no parchear en círculos.
+- **Nunca crear dos veces la misma pieza**; nunca reenviar una pieza que aún se está renderizando; nunca saltarse una en silencio.
+- Si una pieza **falla** en la creación: terminar el grid, apuntar número y error, y reportarlo al final del grid (no reintentar en bucle).
+- **No generar imágenes** (nunca Create Image); las fotos son las piezas del ZIP; los grids viven en el PDF.
+- El **carril de imágenes** del marco **acumula** las fotos elegidas al no salir (1 → 2 → 3 → 4 en un grid de 4). Así corrió Carril 4.
+- El **título del clip** son las primeras palabras del prompt: la **etiqueta delante** (`C01 — `) pone el número en el título y ordena las descargas.
+
+## 5 · Numeración: nunca reinicia
+
+- **Batch 1: C01–C04. Batch 2: C05–C08. Batch 3: C09–C12. Batch 4: C13–C16.**
+- Cada número sale de **la tarjeta y del nombre del archivo**; **nunca** se renumeran.
+- Si llega un batch **reiniciado** (vuelve a empezar en C01) mientras ya existen piezas anteriores: **parar y reportar antes de crear**.
+
+## 6 · Recreaciones
+
+Solo **por orden de Jaime**, **por número de pieza**. Para una recreación: **la misma foto, la misma etiqueta, el mismo párrafo** (palabra por palabra).
+
+## 7 · Reporte
+
+- **Una línea por pieza:** `C## — created, tag in` (o `C## — failed: <error>`).
+- **Al final de cada grid:** lista de todas las piezas **no creadas**, con su motivo.
+- Nada más en el reporte (sin valoraciones de calidad; el que comprueba es Jaime).
+
+## 8 · Comandos del run (Carril 4)
+
+```
+# 1 descomprimir
+Expand-Archive -Path "C:\Users\jaime\Downloads\piezas-<proyecto>.zip" -DestinationPath "...\videoexpress\estudio\<proyecto>\piezas" -Force
+
+# 2 leer el PDF
+python .tmp\extract_pdf.py "C:\Users\jaime\Downloads\<paquete>.pdf" ".tmp\psn.txt"
+
+# 3 prompts con etiqueta (builder v2)
+python videoexpress\automation\build_prompts_v2_con_etiqueta.py
+
+# 4 subir las 4 piezas (con el selector abierto)
+cd videoexpress\automation
+node upload-picker.mjs "<ruta>C01-P1-Arriba-izquierda.jpg,<ruta>C02-P1-Arriba-derecha.jpg,<ruta>C03-P1-Abajo-izquierda.jpg,<ruta>C04-P1-Abajo-derecha.jpg"
+
+# 5 crear (una vez por pieza, en orden C)
+node psn.mjs "C01-P1-Arriba-izquierda" 8 "prompts\PSN-C01-tag.txt" --create
+node psn.mjs "C02-P1-Arriba-derecha" 8 "prompts\PSN-C02-tag.txt" --create
+node psn.mjs "C03-P1-Abajo-izquierda" 8 "prompts\PSN-C03-tag.txt" --create
+node psn.mjs "C04-P1-Abajo-derecha" 5 "prompts\PSN-C04-tag.txt" --create
+```
+
+## 9 · Mapa de archivos
+
+- Kit: `videoexpress\automation\ui.mjs`, `upload-picker.mjs`, `psn.mjs`, `build_prompts_v2_con_etiqueta.py`
+- Copia del kit: `.dsh\skills\carril-4\kit\`
+- Piezas: `videoexpress\estudio\<proyecto>\piezas\`
+- Prompts: `videoexpress\automation\prompts\PSN-Cxx-tag.txt` (y `PSN-Cxx.txt` sin etiqueta: no se usa)
+- Texto del PDF: `.tmp\psn.txt`
+- Capturas: `videoexpress\automation\shots\`
+===== END FILE: DIXIE-Skill-Carril-4-tal-cual.md =====
+
+===== BEGIN FILE: KIT-Carril-4-LEEME.md | SAVE AS: KIT-Carril-4-LEEME.md | TARGET: kit folder =====
+# KIT CARRIL 4 — los scripts de Dixie (entregados por ella, 2026-12-18)
+
+Los archivos exactos con los que Dixie corrió el Carril 4 (4 videos en 6 min 43 s). Guardados tal cual llegaron, sin tocar una línea.
+
+## Qué hace cada uno
+- **`psn.mjs`** — crea UNA pieza en VideoExpress: elige la foto por nombre en la librería, pone formato 16:9, revisa el tipo y solo toca Creative si no es Photorealistic, apaga los dos mejoradores, pone la duración con el teclado, pega el prompt y crea. Uso: `node psn.mjs <imageTitle> <duration> <promptFile> [--create]` (sin `--create` se detiene antes de crear, con captura).
+- **`upload-picker.mjs`** — sube los archivos desde el selector «Use from Library» sin cerrar el modal de crear. Uso: `node upload-picker.mjs <file1,file2,...>`.
+- **`build_psn_prompts.py`** — lee el texto del PDF del paquete y saca un `.txt` por pieza con su párrafo de Movimiento y su duración.
+
+## `ui.mjs` — RECIBIDO (2026-12-18 23:52), kit completo
+Los dos `.mjs` importan `attach` y `shot` de `./ui.mjs` (la conexión con el Chrome del puerto 9333 y las capturas). Jaime se lo pidió y Dixie lo entregó; está guardado en esta carpeta. **El kit corre completo: 4 archivos + la v2.**
+
+## Ojos honestos (leídos en el código, 2026-12-18)
+- **La etiqueta C## no la pone el código:** el constructor escribe SOLO el párrafo de Movimiento en cada `.txt`, y `psn.mjs` pega el archivo tal cual. Si los títulos de VE salen con «C01 — », Dixie la agregó por otro camino en esa corrida; si no salen, el arreglo es de una línea: anteponer la etiqueta al escribir cada `.txt`.
+- **`build_psn_prompts.py` trae las rutas y el nombre de ESTE proyecto** («Proyecto sin nombre», de ahí «psn») escritos dentro. Para otro proyecto cambian esas rutas; los dos `.mjs` sí son generales.
+- `psn.mjs` fija el formato **Landscape 16:9** en el código; un proyecto 9:16 necesitaría tocar esa línea.
+
+## Cómo se usa el kit
+A una Dixie nueva se le da: (1) las directrices del Carril 4 (`../instrucciones-dixie-leer-y-crear-en-ve.txt`), (2) estos scripts, (3) el paquete (PDF + ZIP por grid). Con los scripts ya en la mano, no explora ni reescribe nada: corre.
+===== END FILE: KIT-Carril-4-LEEME.md =====
+
+===== BEGIN FILE: instrucciones-dixie-leer-y-crear-en-ve.txt | SAVE AS: instrucciones-dixie-leer-y-crear-en-ve.txt | TARGET: kit folder =====
+INSTRUCTIONS FOR DIXIE — READ THE TABLERO PACKAGE AND CREATE THE VIDEOS IN VIDEOEXPRESS (give as-is)
+
+You receive two things: the package PDF and ONE ZIP of cut pieces — one grid per ZIP, 4 pieces. You cannot see the photos. Everything you know about each photo is written in the PDF and in the filenames. Work only from the text. The ZIP holds CUT PIECES, never whole grids — the grids live in the PDF. Work the 4 pieces strictly in C order, report at the end of the grid, and wait for Jaime to send the next ZIP. Never ask for or expect the whole story's pieces at once.
+
+HOW TO READ
+1. Read the PDF in this order: Historia, Final de la historia, Actores, then "Piezas en orden de historia". The pieces are your work list, in story order: C01, C02, C03…
+2. Each piece card gives you: Ángulo, Descripción (what the photo shows — trust it exactly; if a detail is not written there, it does not exist for you), Emoción, Diálogo, Movimiento, Duración, and Marcas (FIRST / LAST / CIERRE).
+3. The text in Movimiento is the FINISHED VideoExpress prompt for that piece. Copy it word for word. Do not rewrite it, shorten it, translate it, or improve it: the voice description, the exact dialogue inside it, and the "no music" ending are locks. The ONLY text you ever add is the piece's ID tag — "C01 — " — at the very start of the pasted prompt (step 7), so VideoExpress titles the video with it and the downloads arrive organized by number for editing.
+4. Marry each photo to its card by filename: C03-P1-arriba-derecha.jpg belongs to the card "C03 · Parte 1 · Arriba derecha". The C-number is the story order, the P-number is the part, and the corner is the position in the grid. If a filename has no matching card, stop and report it. Never guess. NUMBERING NEVER RESTARTS: the C-number is the piece's position in the WHOLE project, not in the batch — batch 1 is C01–C04, batch 2 is C05–C08, batch 3 is C09–C12, batch 4 is C13–C16. Always take each piece's number from its card and its filename; never renumber a batch starting from C01. If a new batch's cards or filenames restart at C01 while earlier pieces of the project already exist, STOP before creating anything and report it — two videos carrying the same tag would download with the same name.
+5. The marks come from the card, never from the photo. A FIRST piece and the LAST piece immediately after it are ONE video: use the FIRST piece's photo and its Movimiento text; the LAST piece is only the arrival frame — do not create a separate video for it.
+
+HOW TO CREATE IN VIDEOEXPRESS
+6. Work in the VideoExpress tab that is already open and prepared. Do not navigate away from it. Create the videos strictly in numeric order: C01 first, then C02, and so on.
+7. For each piece: select that piece's photo as the image, then check the panel in this exact order before creating:
+   - Image Type: Photorealistic (Cinematic). With Creative Mode ON, the dropdown locks on "Human": turn Creative Mode OFF, select Photorealistic (Cinematic), turn Creative Mode back ON, and verify the type held.
+   - "Automatically enhance my image prompt": this box re-checks itself when the creation frame is left and re-entered. You stay inside the frame for the whole grid (step 8), so verify it is OFF when you set the panel; if you are ever forced out and back in, uncheck it again and verify OFF.
+   - "Automatically enhance my video prompt": OFF.
+   - Duration: the number under the slider does not respond to clicks. Set it with the keyboard to the piece's Duración from its card (8, 5, or 4) and confirm the control shows that number before creating.
+   - Paste the piece's ID tag first — for example "C01 — " — followed by ONLY the Movimiento paragraph, word for word. Nothing else: no labels, no dialogue field, no description, no angle.
+8. Upload the ZIP's 4 pieces at once, in one file chooser, before creating anything. That grid of 4 is the whole working unit, even if the PDF holds several grids: for each piece set the panel (step 7), paste tag + paragraph and click Create, WITHOUT leaving the creation frame. Paste, create; paste, create; paste, create; paste, create. You do NOT check results: no trips to My AI Videos, no polling, no verifying how a video came out. Checking is Jaime's job, after the videos exist. Your only confirmation is the message bar inside the frame after each Create ("Your video will appear in your Media Library…"). Never create the same piece twice, and never re-submit a piece that is still rendering. If one piece fails or shows an error at creation time, finish the grid, write down the piece number and the error, and report it at the end of the grid instead of retrying it in a loop.
+9. REUSE your working scripts (upload-picker, the creation script, the prompt builder). Build the prompt files ONLY with build_prompts_v2_con_etiqueta.py — the builder that writes each prompt file starting with its "C## — " tag — never with the original build_psn_prompts.py, which writes the paragraph bare and leaves the videos untitled by number. Never rewrite a working script in the middle of a run, and never write a new one when an existing one does the job. If a script fails twice on the same step, stop and report the step and the error instead of patching it in circles. START DIRECT — no exploring and no diagnosing at the start of a run: do not inspect the pieces' dimensions, do not browse the Library folders, do not read picker internals. The pieces arrive cut, named and verified by Jaime. The routine is fixed: unzip, upload the 4, create.
+10. NO DRY RUNS. Do not run the panel setup twice per piece. Verify inside the single create run: after pasting the prompt and before clicking Create, take the screenshot and check image, type, enhancers, and duration in that same pass — then click Create once.
+11. The Creative OFF → Photorealistic → Creative ON sequence is only for when the image type is actually wrong. The type holds between pieces: look first, and run the sequence only if the type is not Photorealistic (Cinematic).
+12. The "Automatically enhance" boxes re-check themselves when you LEAVE the creation frame and come back — that is why they were on again: you left to check renders, which you no longer do (step 8). If VideoExpress itself ever throws you out mid-grid (an error or a modal you must close from outside), re-check both enhancers before creating the next piece.
+13. Report as you go, one line per piece: piece number and created (message bar confirmed) or failed with its error, nothing else. At the end of each grid, list every piece that was not created, with its reason. RECREATIONS only when Jaime orders them by piece number — for a recreation use the same photo, the same tag, and the same paragraph, word for word.
+===== END FILE: instrucciones-dixie-leer-y-crear-en-ve.txt =====
+
+===== BEGIN FILE: prompt-dixie-no-salirse-del-encuadre.txt | SAVE AS: prompt-dixie-no-salirse-del-encuadre.txt | TARGET: kit folder =====
+PROMPT FOR DIXIE — STAY IN THE FRAME (give as-is)
+
+One rule governs the whole creation: NEVER leave the creation frame while a grid is in progress.
+
+Why: the moment you leave the frame and come back, VideoExpress turns the "Automatically enhance my image prompt" and "Automatically enhance my video prompt" checkmarks back ON by itself. Every return means checking and unchecking them all over again — and a video created with them ON comes out flattened. Staying inside the frame keeps them OFF.
+
+How a grid runs:
+1. Upload the grid's four images to the camera first — all four — before creating anything.
+2. With the four images in, work straight through inside the same frame: set the piece, paste its prompt, create. Next piece: set it, paste, create. Copy and paste, copy and paste, copy and paste — creating as you go, until the four pieces are created.
+3. Do not go to My AI Videos, do not check renders, do not open other tabs or pages between creations. Checking is Jaime's job, later.
+4. Only if VideoExpress itself forces you out of the frame (an error or a modal): when you come back in, BEFORE creating anything else, verify that both "Automatically enhance" boxes are OFF, and uncheck them if they turned back on.
+===== END FILE: prompt-dixie-no-salirse-del-encuadre.txt =====
+
+===== BEGIN FILE: psn.mjs | SAVE AS: psn.mjs | TARGET: kit folder =====
+// Crea una pieza del paquete "Proyecto sin nombre" en VideoExpress, en la pestaña ya abierta.
+// Uso: node psn.mjs <imageTitle> <duration> <promptFile> [--create]
+import { attach, shot } from './ui.mjs';
+import fs from 'node:fs';
+
+const [imageTitle, durArg, promptFile, flag] = process.argv.slice(2);
+const duration = Number(durArg);
+const create = flag === '--create';
+const promptText = fs.readFileSync(promptFile, 'utf8').trim();
+
+const { page } = await attach();
+const M = '.bbm-modal--open';
+const modals = () => page.evaluate(() => [...document.querySelectorAll('.bbm-modal--open')].map((m) => (m.innerText || '').replace(/\s+/g, ' ').slice(0, 120)));
+
+console.log('modales al empezar:', JSON.stringify(await modals()));
+
+// 1) Cerrar modales extra (Upload Media / picker) y asegurar el Create Video From Prompt
+async function closeStrays() {
+  for (let i = 0; i < 6; i++) {
+    const kinds = await page.evaluate(() => [...document.querySelectorAll('.bbm-modal--open')].map((m) => {
+      const t = (m.innerText || '');
+      if (/Create Video From Prompt/.test(t)) return 'create';
+      if (/Select Image/.test(t)) return 'picker';
+      if (/Upload Media/.test(t)) return 'upload';
+      return 'other';
+    }));
+    if (kinds.length <= 1 && kinds.includes('create')) return;
+    const idx = kinds.findIndex((k) => k !== 'create');
+    if (idx === -1) return;
+    const sel = `.bbm-modal--open >> nth=${idx}`;
+    const btn = page.locator('.bbm-modal--open').nth(idx).locator('button.button-close, button.button-close-circle, button:has-text("Close")').first();
+    await btn.click({ force: true }).catch(() => {});
+    await page.waitForTimeout(900);
+  }
+}
+
+async function ensureCreateModal() {
+  const has = await page.evaluate(() => [...document.querySelectorAll('.bbm-modal--open')].some((m) => /Create Video From Prompt/.test(m.innerText || '')));
+  if (has) return;
+  for (let i = 0; i < 3; i++) {
+    await page.locator('a.nav-item', { hasText: 'Create with AI' }).first().click({ force: true }).catch(() => {});
+    await page.waitForTimeout(2000);
+    const card = page.getByText('Create Video From Prompt').first();
+    if (await card.count()) { await card.click({ force: true }).catch(() => {}); await page.waitForTimeout(2500); }
+    const ok = await page.evaluate(() => [...document.querySelectorAll('.bbm-modal--open')].some((m) => /Create Video From Prompt/.test(m.innerText || '')));
+    if (ok) return;
+  }
+  throw new Error('no abrió Create Video From Prompt');
+}
+
+await closeStrays();
+await ensureCreateModal();
+
+// 2) Elegir la imagen de la librería
+const pickerOpen = () => page.evaluate(() => [...document.querySelectorAll('.bbm-modal--open')].some((m) => /Select Image/.test(m.innerText || '')));
+if (!(await pickerOpen())) {
+  await page.getByRole('button', { name: /Use from Library/i }).first().click({ force: true });
+  await page.waitForTimeout(2500);
+}
+if (!(await pickerOpen())) { console.log('ABORT: no abrió el selector'); process.exit(2); }
+
+const picker = page.locator('.bbm-modal--open').last();
+const countTiles = () => picker.getByText(new RegExp(`^${imageTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i')).count();
+if ((await countTiles()) === 0) {
+  // ir a la carpeta Images
+  const folder = picker.locator('.library-folder').filter({ hasText: /^\s*Images\s*$/ }).first();
+  const box = await folder.boundingBox().catch(() => null);
+  if (box) {
+    const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+    await page.mouse.click(cx, cy); await page.waitForTimeout(2500);
+    if ((await countTiles()) === 0) { await page.mouse.click(cx, cy); await page.waitForTimeout(2500); }
+  }
+}
+for (let i = 0; i < 12 && (await countTiles()) === 0; i++) {
+  const bb = await picker.boundingBox();
+  await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
+  await page.mouse.wheel(0, -700); await page.waitForTimeout(600);
+}
+console.log('tiles con el nombre:', await countTiles());
+if ((await countTiles()) === 0) { console.log('ABORT: imagen no encontrada', imageTitle); process.exit(3); }
+
+const tile = picker.getByText(new RegExp(`^${imageTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i')).first();
+await tile.click({ force: true });
+await page.waitForTimeout(900);
+await picker.getByRole('button', { name: /^\s*Choose\s*$/ }).first().click({ force: true });
+await page.waitForTimeout(1800);
+console.log('modales tras Choose:', JSON.stringify(await modals()));
+
+// 3) Ajustes del panel, en el orden que pide el paquete
+const setCheck = async (name, want) => {
+  const before = await page.locator(`${M} input[name="${name}"]`).first().isChecked().catch(() => null);
+  if (before === null) { console.log(`  ! no existe ${name}`); return; }
+  if (before !== want) {
+    await page.evaluate(({ name }) => {
+      const el = document.querySelector(`.bbm-modal--open input[name="${name}"]`);
+      if (el) { const label = el.closest('label') || el; label.click(); }
+    }, { name });
+    await page.waitForTimeout(500);
+  }
+  const after = await page.locator(`${M} input[name="${name}"]`).first().isChecked().catch(() => null);
+  console.log(`  ${name}: ${before} -> ${after}`);
+};
+
+// formato 16:9
+await page.evaluate(() => {
+  const b = [...document.querySelectorAll('.bbm-modal--open button')].find((x) => /Landscape 16:9/.test(x.innerText || ''));
+  if (b && !b.className.includes('active')) b.click();
+});
+await page.waitForTimeout(500);
+
+// tipo de imagen: solo tocar Creative si no es ya Photorealistic (Cinematic)
+await setCheck('advanced_mode', true);
+const typeBefore = await page.evaluate(() => document.querySelector('.bbm-modal--open select[name="select-type"]')?.value);
+console.log('  tipo actual:', typeBefore);
+if (typeBefore !== 'photorealistic') {
+  await setCheck('image_creative_mode', false);
+  await page.evaluate(() => {
+    const sel = document.querySelector('.bbm-modal--open select[name="select-type"]');
+    if (!sel) return;
+    const want = [...sel.options].find((o) => /photorealistic/i.test(o.textContent || o.value));
+    if (want && sel.value !== want.value) { sel.value = want.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+  });
+  await page.waitForTimeout(600);
+  console.log('  tipo (OFF):', await page.evaluate(() => document.querySelector('.bbm-modal--open select[name="select-type"]')?.value));
+  await setCheck('image_creative_mode', true);
+  console.log('  tipo (ON):', await page.evaluate(() => document.querySelector('.bbm-modal--open select[name="select-type"]')?.value));
+} else {
+  console.log('  tipo ya Photorealistic — no toco Creative');
+}
+await setCheck('auto_enhance_prompt', false);
+await setCheck('enhance_video_prompt', false);
+
+// duración con teclado
+await page.waitForTimeout(600);
+const box = page.locator(`${M} input[name="manual_video_length"]`).first();
+if (!(await box.isChecked().catch(() => false))) {
+  await box.click({ force: true }).catch(() => {});
+  await page.waitForTimeout(600);
+  if (!(await box.isChecked().catch(() => false))) {
+    await box.evaluate((el) => { el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); });
+    await page.waitForTimeout(500);
+  }
+}
+const range = page.locator('#opt_video_duration').first();
+await range.scrollIntoViewIfNeeded().catch(() => {});
+await range.focus().catch(() => {});
+for (let i = 0; i < 25; i++) {
+  const v = Number(await range.inputValue().catch(() => 0));
+  if (v === duration) break;
+  await range.press(v < duration ? 'ArrowRight' : 'ArrowLeft').catch(() => {});
+}
+if (Number(await range.inputValue().catch(() => 0)) !== duration) {
+  await range.evaluate((el, t) => {
+    el.value = String(t);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }, duration);
+  await page.waitForTimeout(400);
+}
+const durNow = await range.inputValue().catch(() => '?');
+console.log('  manual length:', await box.isChecked().catch(() => null));
+console.log('  duración:', durNow, durNow === String(duration) ? '' : '<< MISMATCH');
+
+// prompt: SOLO el párrafo Movimiento
+const pb = page.locator('#opt_video_prompt').first();
+await pb.fill(promptText);
+const got = await pb.inputValue();
+console.log('  prompt len:', got.length, '| ok:', got === promptText);
+
+const state = await page.evaluate(() => {
+  const m = document.querySelector('.bbm-modal--open');
+  return {
+    img: [...m.querySelectorAll('img')].filter((i) => (i.src || '').includes('cdn-ny')).length,
+    type: m.querySelector('select[name=select-type]')?.value,
+    dur: m.querySelector('#opt_video_duration')?.value,
+    checks: [...m.querySelectorAll('input[type=checkbox]')].map((c) => `${c.name}=${c.checked}`).join(' '),
+  };
+});
+console.log('estado:', JSON.stringify(state));
+await shot(page, 'psn-ready-' + imageTitle);
+if (!create) process.exit(0);
+if (durNow !== String(duration)) { console.log('ABORT: duración incorrecta'); process.exit(4); }
+
+const btn = page.locator('.bbm-modal--open button.button-generate-video-submit').first();
+await btn.click({ force: true });
+await page.waitForTimeout(2000);
+let confirmed = await page.evaluate(() => /will appear in your Media Library/i.test(document.body.innerText || ''));
+if (!confirmed) {
+  await page.waitForTimeout(1500);
+  confirmed = await page.evaluate(() => /will appear in your Media Library/i.test(document.body.innerText || ''));
+}
+console.log(confirmed ? 'message bar: Your video will appear in your Media Library…' : 'message bar: NO CONFIRMADA');
+process.exit(confirmed ? 0 : 5);
+===== END FILE: psn.mjs =====
+
+===== BEGIN FILE: upload-picker.mjs | SAVE AS: upload-picker.mjs | TARGET: kit folder =====
+// Sube archivos desde el selector "Use from Library" (Select Image) sin cerrar el modal Create Video.
+// Uso: node upload-picker.mjs <file1,file2,...>  (rutas completas o relativas a automation)
+import { attach, shot } from './ui.mjs';
+import path from 'node:path';
+import fs from 'node:fs';
+
+const DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const files = (process.argv[2] || '').split(',').filter(Boolean).map((f) => path.isAbsolute(f) ? f : path.join(DIR, f));
+for (const f of files) if (!fs.existsSync(f)) { console.log('FALTA', f); process.exit(2); }
+const names = files.map((f) => path.basename(f, path.extname(f)));
+
+const { page } = await attach();
+const pickerOpen = await page.evaluate(() => {
+  const mods = [...document.querySelectorAll('.bbm-modal--open')];
+  const last = mods[mods.length - 1];
+  return !!last && /Select Image/.test(last.innerText);
+});
+console.log('picker abierto:', pickerOpen);
+if (!pickerOpen) { console.log('ABORT: el picker no está abierto'); process.exit(1); }
+
+const chooser = page.waitForEvent('filechooser', { timeout: 8000 }).catch(() => null);
+await page.locator('.bbm-modal--open').last().getByRole('button', { name: /Upload file/i }).first().click();
+const fc = await chooser;
+if (fc) await fc.setFiles(files);
+else await page.locator('input[type=file]').last().setInputFiles(files);
+console.log('archivos entregados:', files.length);
+
+let ok = false;
+for (let i = 0; i < 40; i++) {
+  await page.waitForTimeout(1500);
+  const staged = await page.evaluate(() => {
+    const mods = [...document.querySelectorAll('.bbm-modal--open')];
+    if (!mods.length) return [];
+    const m = mods[mods.length - 1];
+    return [...m.querySelectorAll('input[type=text], input:not([type])')].map((e) => e.value.trim().toLowerCase()).filter(Boolean);
+  });
+  const missing = names.filter((n) => !staged.includes(n.toLowerCase()));
+  console.log(`  espera ${i + 1}: preparados ${staged.length}/${names.length}`, missing.join(','));
+  if (!missing.length) { ok = true; break; }
+}
+if (!ok) { console.log('ABORT: no aparecieron todas las miniaturas'); process.exit(3); }
+
+const conf = page.locator('.bbm-modal--open').last().getByRole('button', { name: /Upload files/i }).first();
+await conf.click();
+for (let i = 0; i < 90; i++) {
+  await page.waitForTimeout(2000);
+  const n = await page.evaluate(() => [...document.querySelectorAll('.bbm-modal--open')].length);
+  if (n === 1) break;
+}
+await page.waitForTimeout(2000);
+const now = await page.evaluate(() => {
+  const mods = [...document.querySelectorAll('.bbm-modal--open')];
+  const last = mods[mods.length - 1];
+  return { n: mods.length, titles: [...last.querySelectorAll('.library-item-title')].map((e) => e.textContent.trim()).slice(0, 20) };
+});
+console.log(JSON.stringify(now));
+await shot(page, 'upload-picker');
+process.exit(0);
+===== END FILE: upload-picker.mjs =====
+
+===== BEGIN FILE: ui.mjs | SAVE AS: ui.mjs | TARGET: kit folder =====
+// Helpers to drive the already-open VideoExpress window over CDP.
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+export const SHOTS = path.join(DIR, 'shots');
+export const PORT = process.env.VX_PORT || 9333;
+
+export async function attach() {
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
+  const pages = browser.contexts().flatMap((c) => c.pages());
+  const page = pages.find((p) => /videoexpress\.ai/.test(p.url())) ?? pages[0];
+  if (!page) throw new Error('sin pestañas');
+  await page.bringToFront();
+  return { browser, page };
+}
+
+export async function shot(page, name) {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const p = path.join(SHOTS, `${name}.png`);
+  await page.screenshot({ path: p });
+  console.log('shot:', p);
+  return p;
+}
+
+export async function text(page) {
+  return page.evaluate(() => document.body.innerText);
+}
+
+export function done() {
+  // Exit without closing the user's browser.
+  process.exit(0);
+}
+===== END FILE: ui.mjs =====
+
+===== BEGIN FILE: build_prompts_v2_con_etiqueta.py | SAVE AS: build_prompts_v2_con_etiqueta.py | TARGET: kit folder =====
+import re, json, os
+# V2 — único cambio contra el original de Dixie: cada archivo de prompt nace con su
+# etiqueta «C01 — » al frente, para que VideoExpress titule el video con ella y las
+# descargas lleguen organizadas. Todo lo demás, idéntico.
+src = r'C:\Users\jaime\OneDrive\Documents\deepseek-harness\default-workspace\.tmp\psn-clean.txt'
+txt = open(src, encoding='utf-8').read()
+lines = [l.rstrip() for l in txt.splitlines()]
+# localizar bloques por pieza
+blocks = []
+i = 0
+while i < len(lines):
+    m = re.match(r'^(C\d\d) · Parte (\d+) · ([^·]+) · Marcas:\s*(.*)$', lines[i].strip())
+    if m:
+        blocks.append((m.group(1), m.group(3).strip(), lines[i].strip(), i))
+    i += 1
+print('piezas:', [b[0] for b in blocks])
+
+out = {}
+outdir = r'C:\Users\jaime\OneDrive\Documents\deepseek-harness\default-workspace\videoexpress\automation\prompts'
+for idx, (cid, where, head, start) in enumerate(blocks):
+    end = blocks[idx + 1][3] if idx + 1 < len(blocks) else len(lines)
+    seg = lines[start:end]
+    def field(name):
+        # find line equal to name, take following lines until next known field
+        names = ['Ángulo', 'Descripción', 'Emoción', 'Diálogo', 'Movimiento', 'Duración']
+        try:
+            k = next(j for j, l in enumerate(seg) if l.strip() == name)
+        except StopIteration:
+            return ''
+        vals = []
+        for l in seg[k + 1:]:
+            s = l.strip()
+            if s in names or s.startswith('Proyecto sin nombre') or s.startswith('Página'):
+                break
+            vals.append(s)
+        return ' '.join(x for x in vals if x).strip()
+    mov = field('Movimiento')
+    mov = re.sub(r'\s+', ' ', mov).strip()
+    dur = field('Duración')
+    d = re.search(r'(\d+)', dur)
+    dur = int(d.group(1)) if d else None
+    out[cid] = dict(id=cid, where=where, angle=field('Ángulo'), description=field('Descripción'),
+                    emotion=field('Emoción'), dialogue=field('Diálogo'), prompt=mov, duration=dur,
+                    marks=head.split('Marcas:')[1].strip() if 'Marcas:' in head else '')
+    p = os.path.join(outdir, f'PSN-{cid}-tag.txt')
+    open(p, 'w', encoding='utf-8').write(f'{cid} — ' + mov + '\n')
+    print(cid, '| dur', dur, '| palabras', len(mov.split()), '| empieza:', mov[:70])
+
+json.dump(out, open(os.path.join(outdir, '..', 'estudio', 'proyecto-sin-nombre', 'piezas.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+===== END FILE: build_prompts_v2_con_etiqueta.py =====
+
+===== BEGIN FILE: build_psn_prompts.py | SAVE AS: build_psn_prompts.py | TARGET: kit folder (original builder - DO NOT USE, kept for reference) =====
+import re, json, os
+src = r'C:\Users\jaime\OneDrive\Documents\deepseek-harness\default-workspace\.tmp\psn-clean.txt'
+txt = open(src, encoding='utf-8').read()
+lines = [l.rstrip() for l in txt.splitlines()]
+# localizar bloques por pieza
+blocks = []
+i = 0
+while i < len(lines):
+    m = re.match(r'^(C\d\d) · Parte (\d+) · ([^·]+) · Marcas:\s*(.*)$', lines[i].strip())
+    if m:
+        blocks.append((m.group(1), m.group(3).strip(), lines[i].strip(), i))
+    i += 1
+print('piezas:', [b[0] for b in blocks])
+
+out = {}
+outdir = r'C:\Users\jaime\OneDrive\Documents\deepseek-harness\default-workspace\videoexpress\automation\prompts'
+for idx, (cid, where, head, start) in enumerate(blocks):
+    end = blocks[idx + 1][3] if idx + 1 < len(blocks) else len(lines)
+    seg = lines[start:end]
+    def field(name):
+        # find line equal to name, take following lines until next known field
+        names = ['Ángulo', 'Descripción', 'Emoción', 'Diálogo', 'Movimiento', 'Duración']
+        try:
+            k = next(j for j, l in enumerate(seg) if l.strip() == name)
+        except StopIteration:
+            return ''
+        vals = []
+        for l in seg[k + 1:]:
+            s = l.strip()
+            if s in names or s.startswith('Proyecto sin nombre') or s.startswith('Página'):
+                break
+            vals.append(s)
+        return ' '.join(x for x in vals if x).strip()
+    mov = field('Movimiento')
+    mov = re.sub(r'\s+', ' ', mov).strip()
+    dur = field('Duración')
+    d = re.search(r'(\d+)', dur)
+    dur = int(d.group(1)) if d else None
+    out[cid] = dict(id=cid, where=where, angle=field('Ángulo'), description=field('Descripción'),
+                    emotion=field('Emoción'), dialogue=field('Diálogo'), prompt=mov, duration=dur,
+                    marks=head.split('Marcas:')[1].strip() if 'Marcas:' in head else '')
+    p = os.path.join(outdir, f'PSN-{cid}.txt')
+    open(p, 'w', encoding='utf-8').write(mov + '\n')
+    print(cid, '| dur', dur, '| palabras', len(mov.split()), '| empieza:', mov[:70])
+
+json.dump(out, open(os.path.join(outdir, '..', 'estudio', 'proyecto-sin-nombre', 'piezas.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+===== END FILE: build_psn_prompts.py =====
+
+🐋 END OF REPORT - Dixie, if you are reading this, you are back on track. 🐋

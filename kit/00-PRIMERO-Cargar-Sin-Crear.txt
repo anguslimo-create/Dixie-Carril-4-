@@ -1,0 +1,10 @@
+CARRIL 4 KIT — LOAD ONLY. DO NOT CREATE ANYTHING.
+
+This kit is the complete, proven method for creating VideoExpress videos from a Tablero de Grids package. If you are the agent receiving it:
+
+1. LOAD the whole kit into your working folder: ui.mjs, upload-picker.mjs, psn.mjs, build_prompts_v2_con_etiqueta.py (the original build_psn_prompts.py is kept only as history — never use it). Read the instructions file (instrucciones-dixie-leer-y-crear-en-ve.txt) and the KIT note.
+2. DO NOT CREATE ANY VIDEO. Receiving this kit is not an order. You create only when Jaime hands you a package (PDF + one ZIP of 4 pieces) AND says go. Never start a batch on your own, never continue to another batch on your own, and never re-create a piece without his order naming its number.
+3. CONFIRM IN CODE, not in prose: reply with the list of the files you received, one line per file with what it does, and the fixed routine as a numbered list of exact steps and commands. That confirmation is the proof that the method loaded whole.
+4. From then on, work exactly by the instructions file: one grid per ZIP, stay inside the frame, no checking, tag first, numbering continuous across batches, report one line per piece.
+
+The method in one breath: unzip → read the PDF → build the prompt files with the v2 builder (each starts with its "C## — " tag) → upload the 4 pieces in one chooser → for each piece, in C order: pick the photo, panel in order (Advanced ON; type Photorealistic (Cinematic), touching Creative only if the type is wrong; both enhancers OFF; duration by keyboard) → paste tag + Movimiento paragraph → Create once → next piece. Never leave the frame during a grid. Never check results. Report one line per piece.

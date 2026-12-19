@@ -1,0 +1,11 @@
+PROMPT FOR DIXIE — STAY IN THE FRAME (give as-is)
+
+One rule governs the whole creation: NEVER leave the creation frame while a grid is in progress.
+
+Why: the moment you leave the frame and come back, VideoExpress turns the "Automatically enhance my image prompt" and "Automatically enhance my video prompt" checkmarks back ON by itself. Every return means checking and unchecking them all over again — and a video created with them ON comes out flattened. Staying inside the frame keeps them OFF.
+
+How a grid runs:
+1. Upload the grid's four images to the camera first — all four — before creating anything.
+2. With the four images in, work straight through inside the same frame: set the piece, paste its prompt, create. Next piece: set it, paste, create. Copy and paste, copy and paste, copy and paste — creating as you go, until the four pieces are created.
+3. Do not go to My AI Videos, do not check renders, do not open other tabs or pages between creations. Checking is Jaime's job, later.
+4. Only if VideoExpress itself forces you out of the frame (an error or a modal): when you come back in, BEFORE creating anything else, verify that both "Automatically enhance" boxes are OFF, and uncheck them if they turned back on.
