@@ -129,6 +129,14 @@ if (typeBefore !== 'photorealistic') {
 }
 await setCheck('auto_enhance_prompt', false);
 await setCheck('enhance_video_prompt', false);
+// Fixed configuration required for La Ventana del Abuelo: never create a new image,
+// never use Consistent Character, and keep every optional voice/publication switch OFF.
+await setCheck('image_creative_mode', true);
+await setCheck('use_consistent_character', false);
+await setCheck('talking_video', false);
+await setCheck('narration_video', false);
+await setCheck('shared', false);
+await setCheck('video_only', false);
 
 // duración con teclado
 await page.waitForTimeout(600);
@@ -184,10 +192,11 @@ if (durNow !== String(duration)) { console.log('ABORT: duración incorrecta'); p
 const btn = page.locator('.bbm-modal--open button.button-generate-video-submit').first();
 await btn.click({ force: true });
 await page.waitForTimeout(2000);
-let confirmed = await page.evaluate(() => /will appear in your Media Library/i.test(document.body.innerText || ''));
-if (!confirmed) {
-  await page.waitForTimeout(1500);
+let confirmed = false;
+// The toast can arrive a few seconds late; never click Create a second time.
+for (let i = 0; i < 20 && !confirmed; i++) {
   confirmed = await page.evaluate(() => /will appear in your Media Library/i.test(document.body.innerText || ''));
+  if (!confirmed) await page.waitForTimeout(1000);
 }
 console.log(confirmed ? 'message bar: Your video will appear in your Media Library…' : 'message bar: NO CONFIRMADA');
 process.exit(confirmed ? 0 : 5);
